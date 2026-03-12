@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandra Kolarczyk · Psycholog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --black: #080808;
+  --deep: #0e0e0e;
+  --surface: #141414;
+  --surface2: #1a1a1a;
+  --gold: #c9a96e;
+  --gold-light: #e8cfa0;
+  --gold-pale: rgba(201,169,110,0.12);
+  --text: #e8e2d9;
+  --text-dim: #8a8278;
+  --text-muted: #4a4540;
+  --border: rgba(201,169,110,0.18);
+  --border-subtle: rgba(255,255,255,0.06);
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--black);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 1.8rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(180deg, rgba(8,8,8,0.97) 0%, transparent 100%);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 400; letter-spacing: 0.08em;
+  color: var(--gold-light); text-decoration: none;
+}
+.nav-links { display: flex; gap: 3rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.7rem; font-weight: 300; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--text-dim);
+  text-decoration: none; transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  border: 1px solid var(--gold) !important;
+  color: var(--gold) !important;
+  padding: 0.6rem 1.6rem !important;
+  transition: all 0.3s !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 0 4rem;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 75% 50%, rgba(201,169,110,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201,169,110,0.04) 0%, transparent 60%);
+}
+.hero-line-v {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 1px; background: var(--border-subtle); z-index: 0;
+}
+.hero-number {
+  position: absolute; right: 3rem; bottom: 4rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 16rem; font-weight: 700; line-height: 1;
+  color: rgba(201,169,110,0.04); z-index: 0;
+  pointer-events: none; user-select: none;
+}
+.hero-content { position: relative; z-index: 1; max-width: 720px; }
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2.5rem;
+  animation: fadeUp 0.7s 0.1s both;
+}
+.hero-eyebrow-line { width: 3rem; height: 1px; background: var(--gold); }
+.hero-eyebrow-text {
+  font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); font-weight: 400;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 6vw, 7rem);
+  font-weight: 400; line-height: 1.05; color: var(--text);
+  animation: fadeUp 0.7s 0.25s both;
+}
+.hero h1 .name-line { display: block; color: var(--gold-light); font-style: italic; }
+.hero h1 .title-line {
+  display: block; font-weight: 400; font-size: 0.55em;
+  letter-spacing: 0.15em; text-transform: uppercase; font-style: normal;
+  color: var(--text-dim); margin-top: 0.8rem; font-family: 'Jost', sans-serif;
+}
+.hero-desc {
+  font-size: 1rem; line-height: 1.9; color: var(--text-dim);
+  font-weight: 300; max-width: 480px; margin: 3rem 0 3.5rem;
+  padding-left: 1.5rem; border-left: 1px solid var(--border);
+  animation: fadeUp 0.7s 0.4s both;
+}
+.hero-actions { display: flex; gap: 1.5rem; align-items: center; animation: fadeUp 0.7s 0.55s both; }
+.btn-gold {
+  background: var(--gold); color: var(--black);
+  padding: 1.1rem 2.8rem; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
+  border: none; cursor: pointer; transition: all 0.3s; display: inline-block;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,169,110,0.3); }
+.btn-ghost {
+  background: transparent; color: var(--text-dim);
+  padding: 1.1rem 2rem; font-size: 0.75rem; font-weight: 300;
+  letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+  border: 1px solid var(--border-subtle); cursor: pointer; transition: all 0.3s; display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  position: absolute; right: 4rem; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 2.5rem; z-index: 1;
+  animation: fadeUp 0.7s 0.4s both;
+}
+.stat-item { text-align: right; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 400; color: var(--gold); line-height: 1; display: block; }
+.stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); display: block; margin-top: 0.3rem; }
+.stat-div { width: 1px; height: 3rem; background: var(--border); margin-left: auto; }
+
+/* SECTIONS */
+.section { padding: 8rem 4rem; }
+.s-label {
+  font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); font-weight: 400;
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;
+}
+.s-label::before { content: ''; width: 2.5rem; height: 1px; background: var(--gold); }
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3.8rem); font-weight: 400;
+  line-height: 1.15; color: var(--text);
+}
+.s-title em { font-style: italic; color: var(--gold-light); }
+
+/* ABOUT */
+.about { background: var(--deep); }
+.about-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: center; margin-top: 4rem; }
+.portrait-wrap { position: relative; }
+.portrait-frame {
+  width: 100%; aspect-ratio: 3/4; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.portrait-frame::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(160deg, transparent 50%, rgba(201,169,110,0.06) 100%);
+}
+.portrait-initials { font-family: 'Playfair Display', serif; font-size: 8rem; color: rgba(201,169,110,0.1); font-style: italic; }
+.portrait-border { position: absolute; top: 1.5rem; left: 1.5rem; right: -1.5rem; bottom: -1.5rem; border: 1px solid var(--border); z-index: -1; }
+.about-badge {
+  position: absolute; bottom: -2rem; right: -2rem;
+  background: var(--gold); color: var(--black); padding: 1.5rem 2rem;
+}
+.badge-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 400; line-height: 1; display: block; }
+.badge-lbl { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; display: block; margin-top: 0.3rem; font-weight: 500; }
+.about-text p { font-size: 0.96rem; line-height: 1.95; color: var(--text-dim); font-weight: 300; margin-bottom: 1.8rem; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; }
+.atag {
+  border: 1px solid var(--border); color: var(--text-dim); padding: 0.45rem 1.1rem;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 300; transition: all 0.25s;
+}
+.atag:hover { border-color: var(--gold); color: var(--gold); }
+
+/* SERVICES */
+.services { background: var(--black); }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 4rem; border: 1px solid var(--border-subtle); }
+.svc {
+  padding: 3rem 2.5rem; border-right: 1px solid var(--border-subtle);
+  position: relative; overflow: hidden; transition: background 0.4s;
+}
+.svc:last-child { border-right: none; }
+.svc:hover { background: var(--surface); }
+.svc::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+}
+.svc:hover::before { transform: scaleX(1); }
+.svc-num { font-family: 'Playfair Display', serif; font-size: 0.8rem; color: var(--gold); opacity: 0.6; letter-spacing: 0.1em; margin-bottom: 1.8rem; display: block; }
+.svc-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; color: var(--text); margin-bottom: 1.2rem; line-height: 1.3; }
+.svc-desc { font-size: 0.85rem; line-height: 1.8; color: var(--text-dim); font-weight: 300; margin-bottom: 2.5rem; }
+.svc-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.svc-price { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 400; }
+.svc-price small { font-family: 'Jost', sans-serif; font-size: 0.72rem; color: var(--text-muted); display: block; letter-spacing: 0.08em; margin-top: 0.2rem; }
+.svc-arrow { color: var(--text-muted); font-size: 1.2rem; transition: all 0.3s; }
+.svc:hover .svc-arrow { color: var(--gold); transform: translate(4px,-4px); }
+
+/* BOOKING */
+.booking { background: var(--deep); }
+.booking-inner { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6rem; margin-top: 4rem; align-items: start; }
+.b-aside h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; color: var(--text); margin-bottom: 1.2rem; font-style: italic; }
+.b-aside p { font-size: 0.88rem; line-height: 1.9; color: var(--text-dim); font-weight: 300; margin-bottom: 2.5rem; }
+.clist { display: flex; flex-direction: column; gap: 1.2rem; }
+.ci { display: flex; align-items: flex-start; gap: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-subtle); }
+.ci:last-child { border-bottom: none; }
+.ci-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 0.35rem; }
+.ci-lbl { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.3rem; }
+.ci-val { font-size: 0.88rem; color: var(--text); font-weight: 300; }
+.b-form {
+  background: var(--surface); padding: 3rem;
+  border: 1px solid var(--border-subtle); position: relative;
+}
+.b-form::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.form-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; color: var(--text); margin-bottom: 2.5rem; }
+.fg { margin-bottom: 1.4rem; }
+.fg label { display: block; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; font-weight: 400; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; padding: 0.9rem 1rem;
+  background: var(--surface2); border: 1px solid var(--border-subtle);
+  color: var(--text); font-family: 'Jost', sans-serif; font-size: 0.88rem; font-weight: 300;
+  outline: none; transition: border-color 0.3s; appearance: none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--gold); }
+.fg input::placeholder, .fg textarea::placeholder { color: var(--text-muted); }
+.fg textarea { resize: vertical; min-height: 100px; }
+.fg select option { background: var(--surface2); }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fbtn {
+  width: 100%; padding: 1.15rem; background: var(--gold); color: var(--black);
+  border: none; font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.25em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; margin-top: 0.5rem;
+}
+.fbtn:hover { background: var(--gold-light); box-shadow: 0 8px 32px rgba(201,169,110,0.25); }
+.fnote { font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 1rem; }
+.fsuccess { display: none; text-align: center; padding: 3rem 2rem; }
+.fsuccess .ficon { font-size: 2rem; margin-bottom: 1.5rem; display: block; color: var(--gold); }
+.fsuccess h4 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); font-style: italic; margin-bottom: 0.8rem; }
+.fsuccess p { font-size: 0.88rem; color: var(--text-dim); font-weight: 300; }
+
+/* REVIEWS */
+.reviews { background: var(--black); }
+.rv-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
+.rv {
+  background: var(--surface); padding: 2.5rem 2rem;
+  border: 1px solid var(--border-subtle); position: relative; transition: border-color 0.3s;
+}
+.rv:hover { border-color: var(--border); }
+.rv-q { font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--gold); opacity: 0.25; line-height: 0.8; margin-bottom: 1.2rem; display: block; }
+.rv-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+.rv-text { font-size: 0.88rem; line-height: 1.85; color: var(--text-dim); font-weight: 300; font-style: italic; margin-bottom: 2rem; }
+.rv-author { display: flex; align-items: center; gap: 1rem; }
+.rv-avatar { width: 38px; height: 38px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--gold); font-weight: 500; }
+.rv-name { font-size: 0.82rem; color: var(--text); font-weight: 400; }
+.rv-date { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+.add-rv {
+  margin-top: 4rem; padding: 3.5rem;
+  border: 1px solid var(--border-subtle); background: var(--surface);
+  max-width: 680px; margin-left: auto; margin-right: auto; position: relative;
+}
+.add-rv::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.add-rv-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-style: italic; color: var(--text); text-align: center; margin-bottom: 2rem; }
+.stars-row { display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 2rem; }
+.sp { font-size: 2rem; cursor: pointer; color: var(--text-muted); background: none; border: none; transition: all 0.2s; }
+.sp.lit { color: var(--gold); }
+.sp:hover { transform: scale(1.1); }
+.rv-ok { display: none; text-align: center; padding: 2rem; color: var(--gold); }
+.rv-ok span { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; display: block; margin-top: 0.5rem; }
+
+/* FOOTER */
+footer { background: var(--deep); border-top: 1px solid var(--border-subtle); padding: 5rem 4rem 2.5rem; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 5rem; padding-bottom: 4rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 2rem; }
+.f-brand-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold-light); display: block; margin-bottom: 1.2rem; }
+.f-brand p { font-size: 0.85rem; line-height: 1.8; color: var(--text-muted); font-weight: 300; max-width: 320px; }
+.f-col h4 { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 400; }
+.f-col a { display: block; font-size: 0.82rem; color: var(--text-muted); text-decoration: none; margin-bottom: 0.7rem; font-weight: 300; transition: color 0.25s; }
+.f-col a:hover { color: var(--text); }
+.footer-bottom { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); font-weight: 300; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+@media (max-width: 960px) {
+  nav { padding: 1.4rem 2rem; }
+  .nav-links { display: none; }
+  .hero { padding: 0 2rem; }
+  .hero-stats { display: none; }
+  .hero-number { font-size: 8rem; right:1rem; bottom:2rem; }
+  .section { padding: 5rem 2rem; }
+  .about-inner, .booking-inner { grid-template-columns: 1fr; gap: 3.5rem; }
+  .services-grid { grid-template-columns: 1fr; border:none; gap:1px; background:var(--border-subtle); }
+  .svc { border-right:none; background:var(--black); }
+  .rv-list { grid-template-columns: 1fr; }
+  .frow { grid-template-columns: 1fr; }
+  footer { padding: 3rem 2rem 2rem; }
+  .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Sandra Kolarczyk</a>
+  <ul class="nav-links">
+    <li><a href="#o-mnie">O mnie</a></li>
+    <li><a href="#oferta">Oferta</a></li>
+    <li><a href="#opinie">Opinie</a></li>
+    <li><a href="#rezerwacja" class="nav-cta">Umów wizytę</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="start">
+  <div class="hero-bg"></div>
+  <div class="hero-line-v"></div>
+  <div class="hero-number">SK</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Gabinet Psychologiczny · Wołczyn &amp; Online</span>
+    </div>
+    <h1>
+      <span class="name-line">Sandra Kolarczyk</span>
+      <span class="title-line">Psycholog · Terapeuta</span>
+    </h1>
+    <p class="hero-desc">Przestrzeń, w której możesz być sobą bez obawy o ocenę. Pomagam zrozumieć własne myśli, emocje i relacje — prowadząc Cię ku spokojowi i pełni życia.</p>
+    <div class="hero-actions">
+      <a href="#rezerwacja" class="btn-gold">Umów pierwszą wizytę</a>
+      <a href="#o-mnie" class="btn-ghost">Poznaj mnie</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Klientów</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Lat praktyki</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Polecałoby</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section" id="o-mnie">
+  <div class="s-label">O mnie</div>
+  <h2 class="s-title">Człowiek za<br><em>gabinetem</em></h2>
+  <div class="about-inner">
+    <div class="portrait-wrap">
+      <div class="portrait-frame"><span class="portrait-initials">SK</span></div>
+      <div class="portrait-border"></div>
+      <div class="about-badge"><span class="badge-num">5+</span><span class="badge-lbl">lat doświadczenia</span></div>
+    </div>
+    <div class="about-text">
+      <p>Jestem dyplomowaną psycholożką z tytułem magistra psychologii klinicznej Uniwersytetu Jagiellońskiego. Na co dzień pracuję w nurcie poznawczo-behawioralnym (CBT), stale poszerzając swoje kwalifikacje poprzez szkolenia i regularną superwizję.</p>
+      <p>Wierzę, że każda osoba — niezależnie od swojej historii — posiada wewnętrzną siłę do zmiany. Moją rolą jest być towarzyszem w tej drodze: bez oceniania, z pełną uwagą i szczerością.</p>
+      <p>Przyjmuję zarówno stacjonarnie w Wołczynie, jak i online — dla osób z całej Polski. Pierwsze spotkanie zawsze jest krokiem odwagi, który szanuję.</p>
+      <div class="about-tags">
+        <span class="atag">Lęk i stres</span>
+        <span class="atag">Depresja</span>
+        <span class="atag">Relacje</span>
+        <span class="atag">Wypalenie zawodowe</span>
+        <span class="atag">Żałoba i strata</span>
+        <span class="atag">Niska samoocena</span>
+        <span class="atag">Terapia CBT</span>
+        <span class="atag">Kryzys życiowy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section" id="oferta">
+  <div class="s-label">Formy wsparcia</div>
+  <h2 class="s-title">Formy<br><em>wsparcia</em></h2>
+  <div class="services-grid">
+    <div class="svc">
+      <span class="svc-num">01</span>
+      <div class="svc-name">Konsultacja psychologiczna</div>
+      <p class="svc-desc">Pierwsze spotkanie diagnostyczne. Wspólnie przyjrzymy się temu, z czym przychodzisz, i ustalimy, jaka forma pomocy będzie dla Ciebie najlepsza.</p>
+      <div class="svc-bottom"><div class="svc-price">150 zł<small>50 min · gabinet lub online</small></div><span class="svc-arrow">↗</span></div>
+    </div>
+    <div class="svc">
+      <span class="svc-num">02</span>
+      <div class="svc-name">Psychoterapia indywidualna</div>
+      <p class="svc-desc">Regularne sesje w nurcie CBT. Pracujemy nad wzorcami myślenia, emocjami i zachowaniami, które utrudniają Ci codzienne funkcjonowanie.</p>
+      <div class="svc-bottom"><div class="svc-price">180 zł<small>50 min · gabinet lub online</small></div><span class="svc-arrow">↗</span></div>
+    </div>
+    <div class="svc">
+      <span class="svc-num">03</span>
+      <div class="svc-name">Sesja online</div>
+      <p class="svc-desc">Pełnowartościowa sesja przez Zoom lub Teams. Idealna dla osób z napiętym harmonogramem lub mieszkających poza Opolszczyzną.</p>
+      <div class="svc-bottom"><div class="svc-price">160 zł<small>50 min · online</small></div><span class="svc-arrow">↗</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking section" id="rezerwacja">
+  <div class="s-label">Rezerwacja</div>
+  <h2 class="s-title">Zarezerwuj<br><em>swój termin</em></h2>
+  <div class="booking-inner">
+    <div class="b-aside">
+      <h3>Jak to wygląda w praktyce?</h3>
+      <p>Wypełnij formularz — odpiszę w ciągu 24 godzin i potwierdzę termin lub zaproponuję alternatywę. Pierwsze spotkanie jest poufne i bez zobowiązań.</p>
+      <div class="clist">
+        <div class="ci"><div class="ci-dot"></div><div><span class="ci-lbl">Adres gabinetu</span><span class="ci-val">Wołczyn, woj. Opolskie</span></div></div>
+        <div class="ci"><div class="ci-dot"></div><div><span class="ci-lbl">E-mail</span><span class="ci-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="493a28272d3b2867222625283b2a33302209393a302a212625262e673925">[email&#160;protected]</a></span></div></div>
+        <div class="ci"><div class="ci-dot"></div><div><span class="ci-lbl">Telefon</span><span class="ci-val">+48 000 000 000</span></div></div>
+        <div class="ci"><div class="ci-dot"></div><div><span class="ci-lbl">Godziny przyjęć</span><span class="ci-val">Poniedziałek – Piątek, 9:00–19:00</span></div></div>
+      </div>
+    </div>
+    <div class="b-form">
+      <form id="bookingForm">
+        <div class="form-title">Formularz rezerwacji</div>
+        <div class="frow">
+          <div class="fg"><label>Imię</label><input type="text" placeholder="Anna" required></div>
+          <div class="fg"><label>Nazwisko</label><input type="text" placeholder="Kowalska" required></div>
+        </div>
+        <div class="fg"><label>Adres e-mail</label><input type="email" placeholder="anna@example.com" required></div>
+        <div class="fg"><label>Telefon (opcjonalnie)</label><input type="tel" placeholder="+48 600 000 000"></div>
+        <div class="frow">
+          <div class="fg"><label>Rodzaj wizyty</label>
+            <select required>
+              <option value="">Wybierz...</option>
+              <option>Konsultacja psychologiczna</option>
+              <option>Psychoterapia indywidualna</option>
+              <option>Sesja online</option>
+            </select>
+          </div>
+          <div class="fg"><label>Forma spotkania</label>
+            <select required>
+              <option value="">Wybierz...</option>
+              <option>Gabinet (stacjonarnie)</option>
+              <option>Online (Zoom / Teams)</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Preferowana data</label><input type="date" required></div>
+        <div class="fg"><label>Kilka słów o sobie (opcjonalnie)</label><textarea placeholder="Możesz napisać, z czym chcesz się zgłosić..."></textarea></div>
+        <button type="submit" class="fbtn">Wyślij prośbę o wizytę</button>
+        <p class="fnote">Odpiszę w ciągu 24h. Wszystkie dane są bezpieczne i poufne.</p>
+      </form>
+      <div class="fsuccess" id="fsuccess">
+        <span class="ficon">✦</span>
+        <h4>Dziękuję za zaufanie</h4>
+        <p>Odezwę się do Ciebie w ciągu 24 godzin, by potwierdzić termin wizyty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews section" id="opinie">
+  <div class="s-label">Opinie</div>
+  <h2 class="s-title">Głosy<br><em>klientów</em></h2>
+  <div class="rv-list" id="rvList">
+    <div class="rv"><span class="rv-q">"</span><div class="rv-stars">★★★★★</div><p class="rv-text">Pani Sandra to wyjątkowy człowiek. Po kilku sesjach poczułam, że naprawdę rozumiem, skąd biorą się moje lęki. Szczerze polecam każdemu, kto się waha.</p><div class="rv-author"><div class="rv-avatar">MK</div><div><div class="rv-name">Marta K.</div><div class="rv-date">Luty 2025</div></div></div></div>
+    <div class="rv"><span class="rv-q">"</span><div class="rv-stars">★★★★★</div><p class="rv-text">Profesjonalne podejście, ciepła atmosfera i poczucie bezpieczeństwa od pierwszej chwili. Dzięki sesjom online mogłam korzystać z pomocy mimo przeprowadzki za granicę.</p><div class="rv-author"><div class="rv-avatar">AP</div><div><div class="rv-name">Aleksandra P.</div><div class="rv-date">Styczeń 2025</div></div></div></div>
+    <div class="rv"><span class="rv-q">"</span><div class="rv-stars">★★★★★</div><p class="rv-text">Nigdy wcześniej nie korzystałem z pomocy psychologa i trochę się bałem. Okazało się, że to była jedna z najlepszych decyzji w moim życiu. Gorąco dziękuję.</p><div class="rv-author"><div class="rv-avatar">TW</div><div><div class="rv-name">Tomasz W.</div><div class="rv-date">Grudzień 2024</div></div></div></div>
+  </div>
+
+  <div class="add-rv">
+    <div class="add-rv-title">Podziel się swoją opinią</div>
+    <div class="stars-row" id="starsPick">
+      <button class="sp lit" data-v="1">★</button>
+      <button class="sp lit" data-v="2">★</button>
+      <button class="sp lit" data-v="3">★</button>
+      <button class="sp lit" data-v="4">★</button>
+      <button class="sp lit" data-v="5">★</button>
+    </div>
+    <form id="rvForm">
+      <div class="frow">
+        <div class="fg"><label>Imię i inicjał</label><input type="text" id="rvName" placeholder="Anna K." required></div>
+        <div class="fg"><label>Miesiąc i rok</label><input type="month" id="rvDate" required></div>
+      </div>
+      <div class="fg"><label>Twoja opinia</label><textarea id="rvText" placeholder="Opisz swoje doświadczenie..." style="background:var(--surface2);" required></textarea></div>
+      <button type="submit" class="fbtn">Dodaj opinię</button>
+    </form>
+    <div class="rv-ok" id="rvOk">✦<span>Dziękuję za Twoją opinię!</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <span class="f-brand-name">Sandra Kolarczyk</span>
+      <p>Psycholog kliniczny. Pomagam ludziom zrozumieć siebie i żyć pełniej — w zgodzie ze swoimi wartościami i potrzebami. Gabinet w Wołczynie i sesje online.</p>
+    </div>
+    <div class="f-col">
+      <h4>Nawigacja</h4>
+      <a href="#o-mnie">O mnie</a>
+      <a href="#oferta">Oferta i cennik</a>
+      <a href="#rezerwacja">Rezerwacja</a>
+      <a href="#opinie">Opinie</a>
+    </div>
+    <div class="f-col">
+      <h4>Kontakt</h4>
+      <a href="#"><span class="__cf_email__" data-cfemail="aeddcfc0cadccf80c5c1c2cfdccdd4d7c5eededdd7cdc6c1c2c1c980dec2">[email&#160;protected]</span></a>
+      <a href="#">+48 000 000 000</a>
+      <a href="#">Wołczyn, woj. Opolskie</a>
+      <a href="#">Pon–Pt: 9:00–19:00</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sandra Kolarczyk. Wszelkie prawa zastrzeżone.</span>
+    <span>Polityka prywatności · RODO</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+let stars = 5;
+const sps = document.querySelectorAll('.sp');
+sps.forEach(s => {
+  s.addEventListener('click', () => {
+    stars = parseInt(s.dataset.v);
+    sps.forEach(b => b.classList.toggle('lit', parseInt(b.dataset.v) <= stars));
+  });
+});
+
+document.getElementById('rvForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('rvName').value;
+  const text = document.getElementById('rvText').value;
+  const raw  = document.getElementById('rvDate').value;
+  const [y, m] = raw.split('-');
+  const months = ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+  const dateStr = months[parseInt(m)-1] + ' ' + y;
+  const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const starStr = '★'.repeat(stars)+'☆'.repeat(5-stars);
+  const card = document.createElement('div');
+  card.className = 'rv';
+  card.style.animation = 'fadeUp 0.5s ease both';
+  card.innerHTML = `<span class="rv-q">"</span><div class="rv-stars">${starStr}</div><p class="rv-text">${text}</p><div class="rv-author"><div class="rv-avatar">${initials}</div><div><div class="rv-name">${name}</div><div class="rv-date">${dateStr}</div></div></div>`;
+  document.getElementById('rvList').prepend(card);
+  document.getElementById('starsPick').style.display = 'none';
+  e.targe
